@@ -70,7 +70,9 @@ if (localPropertiesFile.exists()) {
 
 android {
     namespace = "uk.co.zlurgg.mybookshelf"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "uk.co.zlurgg.mybookshelf"

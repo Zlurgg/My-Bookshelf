@@ -1,9 +1,15 @@
+---
+name: test
+description: Run unit tests (all, or a given class) and report counts and failures.
+argument-hint: "[test class or all]"
+---
+
 # Run Tests
 
-Run unit tests and report results. Optional: specify a module or test class.
+Run unit tests and report results. Optional: specify a test class.
 
 ## Arguments
-$ARGUMENTS (optional: module name, test class, or "all")
+$ARGUMENTS (optional: test class, or "all")
 
 ## Instructions
 
@@ -12,7 +18,7 @@ $ARGUMENTS (optional: module name, test class, or "all")
    ./gradlew testDebugUnitTest
    ```
 
-2. If a specific module/class is provided, scope the test run accordingly
+2. If a test class is given, run `./gradlew testDebugUnitTest --tests "*<Class>"`
 
 3. Parse the output and report:
    - Total tests run

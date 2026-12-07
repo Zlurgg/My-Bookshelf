@@ -1,12 +1,11 @@
 ---
-name: Repository Pattern
+name: repository-pattern
 description: How to implement repositories - interface in domain, implementation in data, Result returns, ErrorMapper usage
 ---
 
 # Repository Pattern
 
-Load the full spec before implementing:
-@docs/specs/patterns/repository.md
+Read `docs/specs/patterns/repository.md` before implementing; it is the source of truth and these key points are a summary.
 
 Key points:
 - Interface in domain layer, implementation in data layer
@@ -15,4 +14,4 @@ Key points:
 - Use `ErrorMapper.safeSuspendCall(TAG) { ... }` for all database operations
 - Entity-to-domain mapping as extension functions (e.g., `BookEntity.toDomain()`)
 - Register in Koin: `singleOf(::RepositoryImpl) { bind<RepositoryInterface>() }`
-- Domain layer has ZERO dependencies on data layer types
+- Domain layer has no dependencies on data layer types
