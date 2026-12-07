@@ -11,7 +11,6 @@ import io.ktor.client.engine.android.Android
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import uk.co.zlurgg.mybookshelf.BuildConfig
 import uk.co.zlurgg.mybookshelf.core.data.database.DatabaseFactory
 import uk.co.zlurgg.mybookshelf.core.data.database.MyBookshelfRoomDatabase
 import uk.co.zlurgg.mybookshelf.core.data.image.ImageLoaderFactory
@@ -29,11 +28,12 @@ import uk.co.zlurgg.mybookshelf.core.domain.preferences.WelcomePreferences
 import uk.co.zlurgg.mybookshelf.core.domain.service.IdGenerator
 import uk.co.zlurgg.mybookshelf.core.domain.service.SystemLanguageProvider
 import uk.co.zlurgg.mybookshelf.core.domain.service.TimeProvider
+import uk.co.zlurgg.mybookshelf.core.logging.HttpLoggingConfig
 
 val coreModule = module {
     // HTTP & Network
     single<HttpClientEngine> { Android.create() }
-    single { HttpClientFactory.create(get(), enableLogging = BuildConfig.DEBUG) }
+    single { HttpClientFactory.create(get(), enableLogging = HttpLoggingConfig.ENABLED) }
     single<ImageLoader> { ImageLoaderFactory.create(get<Context>()) }
 
     // Core Services
