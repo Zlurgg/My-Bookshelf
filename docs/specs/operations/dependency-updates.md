@@ -15,7 +15,8 @@ Filter out pre-releases (`alpha`, `beta`, `-rc`, `-dev`, `-eap`, `-M#`, `SNAPSHO
 
 ## Compatibility constraints (the gotchas)
 
-- **KSP is pinned to Kotlin's major.minor.** KSP's version tracks the Kotlin line (e.g. Kotlin 2.3.x ↔ KSP 2.3.x). Room's compiler runs through KSP, so **Kotlin cannot move ahead of the latest published KSP.** Before bumping Kotlin, confirm a matching KSP exists — otherwise hold Kotlin back. "Latest stable" means latest *mutually compatible*, not latest-in-isolation.
+- **KSP is versioned independently of Kotlin** (since KSP 2.3.0, e.g. KSP 2.3.15 runs with Kotlin 2.5.0). Take the latest stable KSP; if a Kotlin bump breaks Room's KSP processing, hold Kotlin back. "Latest stable" means latest *mutually compatible*, not latest-in-isolation.
+- **Compose source-breaking changes.** material3 sometimes hides member functions in favour of extensions (1.5.0: `ExposedDropdownMenuBoxScope.ExposedDropdownMenu` now needs an explicit import). "Unresolved reference" after a BOM/material3 bump usually means a missing import, not a removed API.
 - **compileSdk floor.** AndroidX libraries declare a minimum `compileSdk` via AAR metadata; a bump can fail `checkReleaseAarMetadata` demanding a higher `compileSdk`. Raising `compileSdk` is compile-time only and independent of `targetSdk` (which gates runtime behavior and has Play policy implications) — bump `compileSdk` to satisfy the libs, leave `targetSdk` unless intentionally opting into new runtime behavior.
 - **Compose compiler** ships with the Kotlin Compose plugin (versioned by `kotlin`), separate from the Compose **BOM** (UI artifacts) — they move independently.
 - **Gradle ↔ AGP.** Keep the Gradle wrapper (`gradle/wrapper/gradle-wrapper.properties`) within AGP's supported range.
