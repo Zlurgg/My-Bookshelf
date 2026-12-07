@@ -1,12 +1,11 @@
 ---
-name: UseCase Pattern
+name: usecase-pattern
 description: How to implement UseCases following Clean Architecture - interface, invoke operator, DI registration, testing
 ---
 
 # UseCase Pattern
 
-Load the full spec before implementing:
-@docs/specs/patterns/usecase.md
+Read `docs/specs/patterns/usecase.md` before implementing; it is the source of truth and these key points are a summary.
 
 Key points:
 - Interface + `operator fun invoke()` for callable syntax

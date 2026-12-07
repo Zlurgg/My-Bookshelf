@@ -1,3 +1,9 @@
+---
+name: commit
+description: Review the working tree and create one conventional commit.
+disable-model-invocation: true
+---
+
 # Commit Changes
 
 Review and commit staged/unstaged changes with a conventional commit message.
@@ -13,4 +19,4 @@ Review and commit staged/unstaged changes with a conventional commit message.
 7. Create the commit
 8. Show the final `git log --oneline -3` to confirm
 
-IMPORTANT: No "Co-Authored-By" footers. No "Generated with Claude Code" signatures.
+No "Co-Authored-By" footers or "Generated with Claude Code" signatures (also enforced by `attribution` in `.claude/settings.json`).

@@ -1,3 +1,8 @@
+---
+name: lint
+description: Run detekt and report violations grouped by rule, with file:line references.
+---
+
 # Run Detekt Lint
 
 Run detekt static analysis and report any violations.

@@ -1,12 +1,11 @@
 ---
-name: ViewModel State Management
+name: viewmodel-pattern
 description: How to implement ViewModels with single StateFlow, immutable state, sealed Action interface, and handler pattern
 ---
 
 # ViewModel State/Action Pattern
 
-Load the full spec before implementing:
-@docs/specs/patterns/state-management.md
+Read `docs/specs/patterns/state-management.md` before implementing; it is the source of truth and these key points are a summary.
 
 Key points:
 - Single `StateFlow<ScreenState>` with immutable data class

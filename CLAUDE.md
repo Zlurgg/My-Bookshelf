@@ -1,6 +1,15 @@
 # MyBookshelf - Claude Code Instructions
 
-Architecture specs live in `docs/specs/`. IMPORTANT: Read the relevant spec before implementing or modifying any pattern.
+## Verify
+
+- `./gradlew testDebugUnitTest` (single class: `--tests "*BookRepositoryImplTest"`). A commit hook blocks Kotlin commits unless tests ran after the last edit and passed
+- `./gradlew detekt` (config `app/detekt.yml`; no baselines, fix the finding)
+- `./gradlew bundleRelease` catches R8 breakage; needs `keystore.properties` and `local.properties`
+- On device: `./gradlew installDebug` (debug uses Firebase emulators and dev auth)
+
+## Specs
+
+Architecture specs live in `docs/specs/`. Read the relevant spec before implementing or modifying a pattern.
 
 | Spec | Purpose |
 |------|---------|
@@ -16,8 +25,7 @@ Architecture specs live in `docs/specs/`. IMPORTANT: Read the relevant spec befo
 ## Commit Style
 
 - Conventional commits: `type(scope): description`
-- No "Generated with Claude Code" signatures
-- No "Co-Authored-By" footers
+- No attribution trailers or signatures (enforced by `attribution` in `.claude/settings.json`)
 - Examples: `feat(bookclub): Add rating system`, `fix(ui): Fix hardcoded strings`
 
 ## Error Handling
@@ -30,9 +38,9 @@ All fallible operations return `Result<T, DataError>`, never throw. Use `ErrorMa
 - **Coroutine Testing**: Use `advanceUntilIdle()` after actions
 - **Integration Tests**: Real Room database, stub only network/external services
 - **DataStore in tests**: Create it with `scope = CoroutineScope(testDispatcher + Job())` and cancel that scope before `Dispatchers.resetMain()`. The default IO scope causes flaky "Dispatchers.Main is used concurrently" teardown failures
-- **IMPORTANT**: Research before writing tests — search for actual implementations, check exact data class definitions, verify methods exist
+- Research before writing tests — search for actual implementations, check exact data class definitions, verify methods exist
 
-## Anti-Patterns (YOU MUST avoid these)
+## Anti-Patterns
 
 - `!!` operator — use safe calls or `require()`
 - ViewModel calling repository directly — use UseCases
@@ -51,11 +59,7 @@ All fallible operations return `Result<T, DataError>`, never throw. Use `ErrorMa
 
 ## Releases
 
-1. Bump `versionCode` (it must exceed every code ever uploaded to any track) and `versionName` in `app/build.gradle.kts`
-2. Add an entry to `RELEASE_NOTES.md` and update the version badge in `docs/index.html`
-3. Merge to `main`, then run `gh workflow run release.yml --ref main -f track=internal`. The workflow runs tests and detekt, then uploads the AAB to Play as a **draft**
-4. The owner adds release notes, rolls out in Play Console and promotes to production
-- Play re-signs with the Play App Signing key, so a locally signed build can't be installed over a Play install (or the reverse); uninstall first
+Use `/release <x.y.z>`. Uploads go to Play as drafts via `release.yml` dispatch; don't push `v*` tags (old dev tags `v1.1.0`–`v1.2.1` collide).
 
 ## Build Variants
 
@@ -63,33 +67,6 @@ All fallible operations return `Result<T, DataError>`, never throw. Use `ErrorMa
 - Release: `app/src/release/` (production stubs)
 - No `BuildConfig.DEBUG` runtime checks for dev-only code
 
-## Package Structure
-
-| Package | Purpose |
-|---------|---------|
-| `app/` | Application entry, navigation, `MyBookShelfApp` |
-| `core/` | Infrastructure (database, network, preferences) |
-| `account/` | Account management (profile display, account deletion) |
-| `auth/` | Authentication (sign-in, sign-out, user provider, credential fetching) |
-| `sync/` | Cloud sync (Firestore sync engine) |
-| `book/` | Shared book domain (models, repos, network, preview, shared use cases) |
-| `bookcase/` | Home screen (shelf list, create/delete/rename shelves) |
-| `bookdetail/` | Book detail screen (view/edit book metadata, purchase toggle) |
-| `bookshelf/` | Shelf screen (viewing books on a shelf, searching, adding) |
-| `bookclub/` | Book club feature (club models, repos, use cases, UI) |
-| `welcome/` | Tutorial, onboarding |
+## Module boundaries
 
 Dependencies flow downward: `bookshelf/` → `bookcase/` (GetShelfByIdUseCase) → `book/` → `core/`. `bookdetail/` → `book/`. `bookclub/` → `book/`. `account/` → `auth/` + `sync/` + `book/` (via `ClubOperations`). Cross-feature communication uses interfaces in `book/domain/service/` (`ClubOperations`, `BookReviewProvider`) and `auth/presentation/service/` (`CredentialFetcher`).
-
-## Key Locations
-
-| Component | Location |
-|-----------|----------|
-| DI Modules | `*/di/*Module.kt` |
-| UseCases | `*/domain/usecase/` |
-| Repositories | `*/data/repository/` |
-| ViewModels | `*/presentation/*/ViewModel.kt` |
-| Cross-feature interfaces | `book/domain/service/` |
-| Shared domain models | `book/domain/model/` |
-| Test Utilities | `app/src/test/.../testutil/` |
-| Detekt Config | `app/detekt.yml` |

@@ -1,3 +1,8 @@
+---
+name: check
+description: Pre-commit check: compile, run unit tests, then detekt, stopping at the first failure.
+---
+
 # Pre-commit Check
 
 Run compilation, tests, and lint in sequence to verify everything is clean before committing.

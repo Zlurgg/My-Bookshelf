@@ -1,3 +1,9 @@
+---
+name: test
+description: Run unit tests (all, or a given class) and report counts and failures.
+argument-hint: "[test class or all]"
+---
+
 # Run Tests
 
 Run unit tests and report results. Optional: specify a module or test class.

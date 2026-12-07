@@ -1,12 +1,11 @@
 ---
-name: Compose Screen Pattern
+name: compose-screen-pattern
 description: How to implement screens with Root/Screen split, state hoisting, side effects, and previews
 ---
 
 # Compose Screen Pattern
 
-Load the full spec before implementing:
-@docs/specs/patterns/compose-screens.md
+Read `docs/specs/patterns/compose-screens.md` before implementing; it is the source of truth and these key points are a summary.
 
 Key points:
 - `ScreenRoot` composable: owns ViewModel, handles navigation, passes state down

@@ -42,7 +42,7 @@ Run the same checks CI runs, in order:
 
 The GitHub Action `.github/workflows/release.yml` builds the AAB (running `test` + `detekt` first) and uploads via `r0adkll/upload-google-play` as **`status: draft`** — never auto-published, always reviewed/rolled out manually in Play Console.
 
-- **Tag push** (`git push origin v*`) → uploads to the **`internal`** track.
+- **Tag push** (`git push origin v*`) → uploads to the **`internal`** track. Avoid for now: old dev tags `v1.1.0`–`v1.2.1` exist and will collide with future Play versions. Use dispatch (`/release` does).
 - **Manual dispatch** (`gh workflow run release.yml -f track=<internal|alpha|beta|production>`) → uploads to the chosen track. Closed testing = `alpha`, open testing = `beta`.
 
 Promotion from one track to production is done in the Play Console, not by a new upload.
