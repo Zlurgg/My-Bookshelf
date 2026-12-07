@@ -5,7 +5,6 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import uk.co.zlurgg.mybookshelf.BuildConfig
 import uk.co.zlurgg.mybookshelf.R
 import uk.co.zlurgg.mybookshelf.auth.data.config.AuthConfig
 import uk.co.zlurgg.mybookshelf.auth.data.repository.AuthStateRepositoryImpl
@@ -65,7 +64,8 @@ val authModule = module {
             authUseCases = get(),
             shouldShowWelcome = get(),
             resumeSession = get(),
-            devSignInUseCase = if (BuildConfig.DEBUG) getOrNull() else null
+            // Registered only by the debug source set's debugModule, so null in release
+            devSignInUseCase = getOrNull()
         )
     }
 }

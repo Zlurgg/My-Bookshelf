@@ -23,10 +23,9 @@ import org.koin.compose.koinInject
 import uk.co.zlurgg.mybookshelf.auth.presentation.service.CredentialFetcher
 import uk.co.zlurgg.mybookshelf.core.domain.error.DataError
 import uk.co.zlurgg.mybookshelf.core.domain.result.Result
-import uk.co.zlurgg.mybookshelf.BuildConfig
 import uk.co.zlurgg.mybookshelf.auth.presentation.components.ContinueAsGuestButton
 import uk.co.zlurgg.mybookshelf.auth.presentation.components.DevSignInButton
-import uk.co.zlurgg.mybookshelf.auth.presentation.components.SignInButton
+import uk.co.zlurgg.mybookshelf.auth.presentation.components.GoogleSignInSlot
 import uk.co.zlurgg.mybookshelf.auth.presentation.components.WelcomeHeader
 
 @Composable
@@ -94,14 +93,11 @@ private fun SignInScreen(
 
             Spacer(modifier = Modifier.height(64.dp))
 
-            // Google sign-in (release builds only - doesn't work with emulator)
-            if (!BuildConfig.DEBUG) {
-                SignInButton(
-                    onClick = onSignInClick,
-                    isLoading = state.isLoading
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-            }
+            // Google sign-in: rendered in release only (doesn't work with the Auth Emulator)
+            GoogleSignInSlot(
+                onClick = onSignInClick,
+                isLoading = state.isLoading
+            )
 
             // Dev sign-in button (debug builds only)
             DevSignInButton(

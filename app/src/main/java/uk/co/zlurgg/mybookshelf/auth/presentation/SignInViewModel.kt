@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import uk.co.zlurgg.mybookshelf.BuildConfig
 import uk.co.zlurgg.mybookshelf.auth.domain.usecase.AuthUseCases
 import uk.co.zlurgg.mybookshelf.auth.domain.usecase.DevSignInUseCase
 import uk.co.zlurgg.mybookshelf.auth.domain.usecase.ResumeSessionUseCase
@@ -47,7 +46,7 @@ class SignInViewModel(
      * @param userNumber Which test user to sign in as (1=Alice, 2=Bob, 3=Charlie)
      */
     private fun devSignIn(userNumber: Int) {
-        if (!BuildConfig.DEBUG || devSignInUseCase == null) {
+        if (devSignInUseCase == null) {
             Timber.tag(TAG).w("Dev sign-in attempted in release build or use case not available")
             return
         }
