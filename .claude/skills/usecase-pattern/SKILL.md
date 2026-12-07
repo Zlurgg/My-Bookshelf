@@ -12,7 +12,7 @@ Key points:
 - VerbNoun naming (e.g., `GetBookUseCase`, `DeleteShelfUseCase`)
 - One UseCase per business operation
 - Must be main-safe (use appropriate dispatchers)
-- Register in Koin with `factoryOf(::UseCaseImpl) { bind<UseCaseInterface>() }`
-- Aggregate multiple UseCases via a data class (e.g., `BookUseCases`)
+- Register in Koin with `singleOf(::UseCaseImpl).bind<UseCaseInterface>()`
+- Aggregate a screen's UseCases in a data class (e.g., `BookcaseUseCases`) registered in the feature's `*Module.kt`
 - Use `ErrorMapper.safeSuspendCall()` for error handling
 - Test naming: `action - condition - expected result`

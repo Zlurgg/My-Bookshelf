@@ -14,4 +14,4 @@ Key points:
 - Use `ErrorMapper.safeSuspendCall(TAG) { ... }` for all database operations
 - Entity-to-domain mapping as extension functions (e.g., `BookEntity.toDomain()`)
 - Register in Koin: `singleOf(::RepositoryImpl) { bind<RepositoryInterface>() }`
-- Domain layer has ZERO dependencies on data layer types
+- Domain layer has no dependencies on data layer types
